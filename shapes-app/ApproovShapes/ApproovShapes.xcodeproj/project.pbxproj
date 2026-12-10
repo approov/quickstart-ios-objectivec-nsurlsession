@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		39B78B8A9BAF46C916652860 /* ShapesView.m in Sources */ = {isa = PBXBuildFile; fileRef = 906E6F7BADD4966CA79282E8 /* ShapesView.m */; };
+		8FF312944CEE8B504C275F12 /* ResultCardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 05F3DD4742E211F693AA8172 /* ResultCardView.m */; };
+		FAF7499357F87F80AF0B4A36 /* ProtectionView.m in Sources */ = {isa = PBXBuildFile; fileRef = 348AD12C262B84BE2FEA0B99 /* ProtectionView.m */; };
+		190D56E89A72485082A0D444 /* ShapeStageView.m in Sources */ = {isa = PBXBuildFile; fileRef = C3C3B1A05E11FC8D621C79E0 /* ShapeStageView.m */; };
+		0A6A737599E9E5845B34D3FE /* Theme.m in Sources */ = {isa = PBXBuildFile; fileRef = 852FD13D6FAFFBF04CBCB08A /* Theme.m */; };
 		0A7621A7B16C1110F20502DD /* ShapesClient.m in Sources */ = {isa = PBXBuildFile; fileRef = E9A0B54B4332348325F1C1F7 /* ShapesClient.m */; };
 		E03947076762434A6AC4DB9E /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = CA81C14A18F36365044CDDE6 /* SceneDelegate.m */; };
 		176E7C5D24EE7FA900BF3945 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 176E7C5C24EE7FA900BF3945 /* AppDelegate.m */; };
@@ -18,6 +23,16 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		906E6F7BADD4966CA79282E8 /* ShapesView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShapesView.m; sourceTree = "<group>"; };
+		56DE5F40E762A159DC27346C /* ShapesView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShapesView.h; sourceTree = "<group>"; };
+		05F3DD4742E211F693AA8172 /* ResultCardView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ResultCardView.m; sourceTree = "<group>"; };
+		531BF66F727F0BED9BF296EA /* ResultCardView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ResultCardView.h; sourceTree = "<group>"; };
+		348AD12C262B84BE2FEA0B99 /* ProtectionView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ProtectionView.m; sourceTree = "<group>"; };
+		E8750DE9DE88701029A8C874 /* ProtectionView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ProtectionView.h; sourceTree = "<group>"; };
+		C3C3B1A05E11FC8D621C79E0 /* ShapeStageView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShapeStageView.m; sourceTree = "<group>"; };
+		F5A358B2E7669DC4D893A71C /* ShapeStageView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShapeStageView.h; sourceTree = "<group>"; };
+		852FD13D6FAFFBF04CBCB08A /* Theme.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Theme.m; sourceTree = "<group>"; };
+		91F9596C97900EF630926D95 /* Theme.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Theme.h; sourceTree = "<group>"; };
 		E9A0B54B4332348325F1C1F7 /* ShapesClient.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShapesClient.m; sourceTree = "<group>"; };
 		2BF27D20359DEE15F274A67F /* ShapesClient.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShapesClient.h; sourceTree = "<group>"; };
 		CA81C14A18F36365044CDDE6 /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
@@ -64,6 +79,16 @@
 		176E7C5A24EE7FA900BF3945 /* ApproovShapes */ = {
 			isa = PBXGroup;
 			children = (
+				906E6F7BADD4966CA79282E8 /* ShapesView.m */,
+				56DE5F40E762A159DC27346C /* ShapesView.h */,
+				05F3DD4742E211F693AA8172 /* ResultCardView.m */,
+				531BF66F727F0BED9BF296EA /* ResultCardView.h */,
+				348AD12C262B84BE2FEA0B99 /* ProtectionView.m */,
+				E8750DE9DE88701029A8C874 /* ProtectionView.h */,
+				C3C3B1A05E11FC8D621C79E0 /* ShapeStageView.m */,
+				F5A358B2E7669DC4D893A71C /* ShapeStageView.h */,
+				852FD13D6FAFFBF04CBCB08A /* Theme.m */,
+				91F9596C97900EF630926D95 /* Theme.h */,
 				E9A0B54B4332348325F1C1F7 /* ShapesClient.m */,
 				2BF27D20359DEE15F274A67F /* ShapesClient.h */,
 				176E7C5B24EE7FA900BF3945 /* AppDelegate.h */,
@@ -151,6 +176,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				39B78B8A9BAF46C916652860 /* ShapesView.m in Sources */,
+				8FF312944CEE8B504C275F12 /* ResultCardView.m in Sources */,
+				FAF7499357F87F80AF0B4A36 /* ProtectionView.m in Sources */,
+				190D56E89A72485082A0D444 /* ShapeStageView.m in Sources */,
+				0A6A737599E9E5845B34D3FE /* Theme.m in Sources */,
 				0A7621A7B16C1110F20502DD /* ShapesClient.m in Sources */,
 				176E7C6324EE7FA900BF3945 /* ViewController.m in Sources */,
 				176E7C5D24EE7FA900BF3945 /* AppDelegate.m in Sources */,

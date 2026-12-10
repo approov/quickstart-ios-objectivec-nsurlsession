@@ -17,15 +17,13 @@
 
 #import "ViewController.h"
 #import "ShapesClient.h"
+#import "ShapesView.h"
 
 // *** UNCOMMENT THE LINE BELOW TO USE APPROOV
 //#import "ApproovNSURLSession.h"
 
 @interface ViewController ()
-@property (weak, nonatomic) IBOutlet UIImageView *statusImageView;
-@property (weak, nonatomic) IBOutlet UILabel *statusTextView;
 @property (strong, nonatomic) ShapesClient *shapesClient;
-
 @end
 
 @implementation ViewController
@@ -61,17 +59,24 @@ NSString* apiSecretKey = @"yXClypapWNHIifHUWmBIyPFAm";
     
     // *** UNCOMMENT THE LINES BELOW TO USE APPROOV
     /*NSError* error;
-    [ApproovService initialize:@"<enter-you-config-string-here>" error:&error];
+    [ApproovService initialize:@"<enter-your-config-string-here>" error:&error];
     if (error != nil) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-            self.statusImageView.image = [UIImage imageNamed:@"approov"];
-            self.statusTextView.text = @"Error initializing ApproovService";
-        });
+        NSLog(@"Approov initialization failed: %@", error.localizedDescription);
     }
     defaultSession = [ApproovNSURLSession sessionWithConfiguration:NSURLSessionConfiguration.defaultSessionConfiguration];*/
     
     // *** UNCOMMENT THE LINE BELOW TO USE APPROOV SECRETS PROTECTION
     //[ApproovService addSubstitutionHeader:apiKeyHeader requiredPrefix:@""];
+
+    // Set up the screen (see ShapesView.m)
+    [self.shapesView configureWithSubtitle:@"Objective-C · NSURLSession" shapesPath:self.shapesClient.shapesURL.path];
+    [self.shapesView.helloButton addTarget:self action:@selector(checkHello:) forControlEvents:UIControlEventTouchUpInside];
+    [self.shapesView.shapeButton addTarget:self action:@selector(checkShape:) forControlEvents:UIControlEventTouchUpInside];
+}
+
+// The screen, from Main.storyboard
+- (ShapesView *)shapesView {
+    return (ShapesView *)self.view;
 }
 
 // The client that makes the requests and reads the results (see ShapesClient.m). It is created on first use, after
@@ -91,38 +96,21 @@ NSString* apiSecretKey = @"yXClypapWNHIifHUWmBIyPFAm";
 // check unprotected hello endpoint
 - (IBAction)checkHello:(id)sender {
     BOOL started = [self.shapesClient sayHello:^(ShapesResult *result) {
-        [self showResult:result];
+        [self.shapesView showResult:result];
     }];
     if (started) {
-        self.statusImageView.image = [UIImage imageNamed:@"approov"];
-        self.statusTextView.text = @"Checking connectivity...";
+        [self.shapesView showLoadingPath:self.shapesClient.helloURL.path fromButton:self.shapesView.helloButton];
     }
 }
 
 // check shapes endpoint
 - (IBAction)checkShape:(id)sender {
     BOOL started = [self.shapesClient getShape:^(ShapesResult *result) {
-        [self showResult:result];
+        [self.shapesView showResult:result];
     }];
     if (started) {
-        self.statusImageView.image = [UIImage imageNamed:@"approov"];
-        self.statusTextView.text = @"Getting a shape...";
+        [self.shapesView showLoadingPath:self.shapesClient.shapesURL.path fromButton:self.shapesView.shapeButton];
     }
-}
-
-// show the result of a request
-- (void)showResult:(ShapesResult *)result {
-    NSString *imageName;
-    switch (result.stage) {
-        case ShapesStageHello: imageName = @"hello"; break;
-        case ShapesStageCircle: imageName = @"Circle"; break;
-        case ShapesStageSquare: imageName = @"Square"; break;
-        case ShapesStageTriangle: imageName = @"Triangle"; break;
-        case ShapesStageRectangle: imageName = @"Rectangle"; break;
-        default: imageName = @"confused"; break;
-    }
-    self.statusImageView.image = [UIImage imageNamed:imageName];
-    self.statusTextView.text = [NSString stringWithFormat:@"%@: %@", result.pill, result.title];
 }
 
 @end
