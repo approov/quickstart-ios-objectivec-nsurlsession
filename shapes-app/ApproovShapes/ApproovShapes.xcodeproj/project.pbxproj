@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0A7621A7B16C1110F20502DD /* ShapesClient.m in Sources */ = {isa = PBXBuildFile; fileRef = E9A0B54B4332348325F1C1F7 /* ShapesClient.m */; };
 		E03947076762434A6AC4DB9E /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = CA81C14A18F36365044CDDE6 /* SceneDelegate.m */; };
 		176E7C5D24EE7FA900BF3945 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 176E7C5C24EE7FA900BF3945 /* AppDelegate.m */; };
 		176E7C6324EE7FA900BF3945 /* ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 176E7C6224EE7FA900BF3945 /* ViewController.m */; };
@@ -17,6 +18,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		E9A0B54B4332348325F1C1F7 /* ShapesClient.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShapesClient.m; sourceTree = "<group>"; };
+		2BF27D20359DEE15F274A67F /* ShapesClient.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShapesClient.h; sourceTree = "<group>"; };
 		CA81C14A18F36365044CDDE6 /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
 		5A7776C7ECE885F423C46926 /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
 		176E7C5824EE7FA900BF3945 /* ApproovShapes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ApproovShapes.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -61,6 +64,8 @@
 		176E7C5A24EE7FA900BF3945 /* ApproovShapes */ = {
 			isa = PBXGroup;
 			children = (
+				E9A0B54B4332348325F1C1F7 /* ShapesClient.m */,
+				2BF27D20359DEE15F274A67F /* ShapesClient.h */,
 				176E7C5B24EE7FA900BF3945 /* AppDelegate.h */,
 				5A7776C7ECE885F423C46926 /* SceneDelegate.h */,
 				176E7C5C24EE7FA900BF3945 /* AppDelegate.m */,
@@ -146,6 +151,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0A7621A7B16C1110F20502DD /* ShapesClient.m in Sources */,
 				176E7C6324EE7FA900BF3945 /* ViewController.m in Sources */,
 				176E7C5D24EE7FA900BF3945 /* AppDelegate.m in Sources */,
 				E03947076762434A6AC4DB9E /* SceneDelegate.m in Sources */,
