@@ -29,10 +29,13 @@
 @implementation ViewController
 
 // Hello URL endpoint
-NSString* helloEndpoint = @"https://shapes.approov.io/v1/hello";
+NSString* helloEndpoint = @"https://shapes.approov.io/hello";
 
 // Header name holding Api-Key value
 NSString* apiKeyHeader = @"Api-Key";
+
+// Sent on every request in the X-Approov-Quickstart header
+NSString* quickstartID = @"quickstart-ios-objectivec-nsurlsession";
 
 // session to be used for requests
 NSURLSession* defaultSession;
@@ -77,6 +80,8 @@ NSString* apiSecretKey = @"yXClypapWNHIifHUWmBIyPFAm";
         self.statusTextView.text = @"Checking connectivity...";
     });
     NSMutableURLRequest* request = [[NSMutableURLRequest alloc] initWithURL:helloURL];
+    [request addValue:apiSecretKey forHTTPHeaderField:apiKeyHeader];
+    [request addValue:quickstartID forHTTPHeaderField:@"X-Approov-Quickstart"];
     NSURLSessionDataTask* task = [defaultSession dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error){
         NSString* message;
         UIImage* image;
@@ -120,6 +125,7 @@ NSString* apiSecretKey = @"yXClypapWNHIifHUWmBIyPFAm";
     });
     NSMutableURLRequest* request = [[NSMutableURLRequest alloc] initWithURL:shapesURL];
     [request addValue:apiSecretKey forHTTPHeaderField:apiKeyHeader];
+    [request addValue:quickstartID forHTTPHeaderField:@"X-Approov-Quickstart"];
     NSURLSessionDataTask* task = [defaultSession dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error){
         NSString* message;
         UIImage* image;
