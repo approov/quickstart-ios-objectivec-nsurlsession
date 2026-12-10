@@ -46,6 +46,9 @@ NSString* shapesEndpoint = @"https://shapes.approov.io/v1/shapes";
 // *** UNCOMMENT THE LINE BELOW FOR APPROOV API PROTECTION
 //NSString* shapesEndpoint = @"https://shapes.approov.io/v3/shapes";
 
+// *** UNCOMMENT THE LINE BELOW FOR APPROOV INSTALLATION MESSAGE SIGNING
+//NSString* shapesEndpoint = @"https://shapes.approov.io/v5/shapes";
+
 // *** COMMENT THE LINE BELOW IF USING APPROOV SECRETS PROTECTION
 NSString* apiSecretKey = @"yXClypapWNHIifHUWmBIyPFAm";
 
@@ -64,6 +67,9 @@ NSString* apiSecretKey = @"yXClypapWNHIifHUWmBIyPFAm";
         NSLog(@"Approov initialization failed: %@", error.localizedDescription);
     }
     defaultSession = [ApproovNSURLSession sessionWithConfiguration:NSURLSessionConfiguration.defaultSessionConfiguration];*/
+
+    // *** UNCOMMENT THE LINE BELOW TO USE APPROOV INSTALLATION MESSAGE SIGNING
+    //[ApproovService setMessageSigningMode:ApproovMessageSigningModeInstall];
     
     // *** UNCOMMENT THE LINE BELOW TO USE APPROOV SECRETS PROTECTION
     //[ApproovService addSubstitutionHeader:apiKeyHeader requiredPrefix:@""];
