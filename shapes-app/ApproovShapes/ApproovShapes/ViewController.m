@@ -16,23 +16,26 @@
 
 
 #import "ViewController.h"
+#import "ShapesClient.h"
+#import "ShapesView.h"
 
 // *** UNCOMMENT THE LINE BELOW TO USE APPROOV
 //#import "ApproovNSURLSession.h"
 
 @interface ViewController ()
-@property (weak, nonatomic) IBOutlet UIImageView *statusImageView;
-@property (weak, nonatomic) IBOutlet UILabel *statusTextView;
-
+@property (strong, nonatomic) ShapesClient *shapesClient;
 @end
 
 @implementation ViewController
 
 // Hello URL endpoint
-NSString* helloEndpoint = @"https://shapes.approov.io/v1/hello";
+NSString* helloEndpoint = @"https://shapes.approov.io/hello";
 
 // Header name holding Api-Key value
 NSString* apiKeyHeader = @"Api-Key";
+
+// Sent on every request in the X-Approov-Quickstart header
+NSString* quickstartID = @"quickstart-ios-objectivec-nsurlsession";
 
 // session to be used for requests
 NSURLSession* defaultSession;
@@ -42,6 +45,9 @@ NSString* shapesEndpoint = @"https://shapes.approov.io/v1/shapes";
 
 // *** UNCOMMENT THE LINE BELOW FOR APPROOV API PROTECTION
 //NSString* shapesEndpoint = @"https://shapes.approov.io/v3/shapes";
+
+// *** UNCOMMENT THE LINE BELOW FOR APPROOV INSTALLATION MESSAGE SIGNING
+//NSString* shapesEndpoint = @"https://shapes.approov.io/v5/shapes";
 
 // *** COMMENT THE LINE BELOW IF USING APPROOV SECRETS PROTECTION
 NSString* apiSecretKey = @"yXClypapWNHIifHUWmBIyPFAm";
@@ -56,133 +62,61 @@ NSString* apiSecretKey = @"yXClypapWNHIifHUWmBIyPFAm";
     
     // *** UNCOMMENT THE LINES BELOW TO USE APPROOV
     /*NSError* error;
-    [ApproovService initialize:@"<enter-you-config-string-here>" error:&error];
+    [ApproovService initialize:@"<enter-your-config-string-here>" error:&error];
     if (error != nil) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-            self.statusImageView.image = [UIImage imageNamed:@"approov"];
-            self.statusTextView.text = @"Error initializing ApproovService";
-        });
+        NSLog(@"Approov initialization failed: %@", error.localizedDescription);
     }
     defaultSession = [ApproovNSURLSession sessionWithConfiguration:NSURLSessionConfiguration.defaultSessionConfiguration];*/
+
+    // *** UNCOMMENT THE LINE BELOW TO USE APPROOV INSTALLATION MESSAGE SIGNING
+    //[ApproovService setMessageSigningMode:ApproovMessageSigningModeInstall];
     
     // *** UNCOMMENT THE LINE BELOW TO USE APPROOV SECRETS PROTECTION
     //[ApproovService addSubstitutionHeader:apiKeyHeader requiredPrefix:@""];
+
+    // Set up the screen (see ShapesView.m)
+    [self.shapesView configureWithSubtitle:@"Objective-C · NSURLSession" shapesPath:self.shapesClient.shapesURL.path];
+    [self.shapesView.helloButton addTarget:self action:@selector(checkHello:) forControlEvents:UIControlEventTouchUpInside];
+    [self.shapesView.shapeButton addTarget:self action:@selector(checkShape:) forControlEvents:UIControlEventTouchUpInside];
+}
+
+// The screen, from Main.storyboard
+- (ShapesView *)shapesView {
+    return (ShapesView *)self.view;
+}
+
+// The client that makes the requests and reads the results (see ShapesClient.m). It is created on first use, after
+// viewDidLoad has set up defaultSession.
+- (ShapesClient *)shapesClient {
+    if (_shapesClient == nil) {
+        _shapesClient = [[ShapesClient alloc] initWithSession:defaultSession
+                                                     helloURL:[NSURL URLWithString:helloEndpoint]
+                                                    shapesURL:[NSURL URLWithString:shapesEndpoint]
+                                                 apiKeyHeader:apiKeyHeader
+                                                       apiKey:apiSecretKey
+                                                 quickstartID:quickstartID];
+    }
+    return _shapesClient;
 }
 
 // check unprotected hello endpoint
 - (IBAction)checkHello:(id)sender {
-    NSURL* helloURL = [[NSURL alloc] initWithString:helloEndpoint];
-    dispatch_async(dispatch_get_main_queue(), ^{
-        self.statusImageView.image = [UIImage imageNamed:@"approov"];
-        self.statusTextView.text = @"Checking connectivity...";
-    });
-    NSMutableURLRequest* request = [[NSMutableURLRequest alloc] initWithURL:helloURL];
-    NSURLSessionDataTask* task = [defaultSession dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error){
-        NSString* message;
-        UIImage* image;
-        
-        // analyze response
-        if (error == nil) {
-            NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *) response;
-            long code = httpResponse.statusCode;
-            if (code == 200) {
-                // successful http response
-                message = @"200: OK";
-                image = [UIImage imageNamed: @"hello"];
-            } else {
-                // unexpected http response
-                NSString* reason = [NSHTTPURLResponse localizedStringForStatusCode:code];
-                message = [NSString stringWithFormat:@"%ld:%@",code,reason];
-                image = [UIImage imageNamed: @"confused"];
-            }
-        } else {
-            // other networking failure
-            message = error.localizedDescription;
-            image = [UIImage imageNamed: @"confused"];
-        }
-        NSLog(@"%@: %@", helloURL, message);
-        
-        // Display the image on screen using the main queue
-        dispatch_async(dispatch_get_main_queue(), ^{
-            self.statusImageView.image = image;
-            self.statusTextView.text = message;
-        });
+    BOOL started = [self.shapesClient sayHello:^(ShapesResult *result) {
+        [self.shapesView showResult:result];
     }];
-    [task resume];
+    if (started) {
+        [self.shapesView showLoadingPath:self.shapesClient.helloURL.path fromButton:self.shapesView.helloButton];
+    }
 }
 
 // check shapes endpoint
 - (IBAction)checkShape:(id)sender {
-    NSURL* shapesURL = [[NSURL alloc] initWithString:shapesEndpoint];
-    dispatch_async(dispatch_get_main_queue(), ^{
-        self.statusImageView.image = [UIImage imageNamed:@"approov"];
-        self.statusTextView.text = @"Getting a shape...";
-    });
-    NSMutableURLRequest* request = [[NSMutableURLRequest alloc] initWithURL:shapesURL];
-    [request addValue:apiSecretKey forHTTPHeaderField:apiKeyHeader];
-    NSURLSessionDataTask* task = [defaultSession dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error){
-        NSString* message;
-        UIImage* image;
-        
-        // analyze response
-        if (error == nil) {
-            NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *) response;
-            long code = httpResponse.statusCode;
-            if (code == 200) {
-                // successful http response
-                message = @"200";
-                NSLog(@"Data: %@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
-                // unmarshal the JSON response
-                NSError* error;
-                NSDictionary* jsonDict = [NSJSONSerialization JSONObjectWithData:data options:NSJSONReadingMutableContainers error:&error];
-                if (error != nil) {
-                    NSLog(@"%@: %@", shapesURL, @"Error unmarshaling JSON from response");
-                    message = @"Error unmarshaling JSON from response";
-                    image = [UIImage imageNamed: @"confused"];
-                } else {
-                    if ([jsonDict objectForKey:@"status"] != nil)
-                        message = [jsonDict objectForKey:@"status"];
-                    if ([jsonDict objectForKey:@"shape"] != nil) {
-                        NSString* shape = [jsonDict objectForKey:@"shape"];
-                        if([shape.lowercaseString isEqualToString:@"circle"]){
-                            image = [UIImage imageNamed:@"Circle"];
-                        } else if ([shape.lowercaseString isEqualToString:@"rectangle"]) {
-                            image = [UIImage imageNamed:@"Rectangle"];
-                        } else if ([shape.lowercaseString isEqualToString:@"square"]) {
-                            image = [UIImage imageNamed:@"Square"];
-                        } else if ([shape.lowercaseString isEqualToString:@"triangle"]) {
-                            image = [UIImage imageNamed:@"Triangle"];
-                        } else {
-                            NSLog(@"%@: %@ %@", shapesURL, @"JSON contains unknown shape: ", shape.lowercaseString);
-                            message = [@"JSON contains unknown shape: " stringByAppendingFormat:@"%@", shape.lowercaseString];
-                            image = [UIImage imageNamed:@"confused"];
-                        }
-                    } else {
-                        NSLog(@"%@: %@", shapesURL, @"JSON lacks shape key");
-                        message = @"JSON lacks shape key";
-                        image = [UIImage imageNamed: @"confused"];
-                    }
-                }
-            } else {
-                // unexpected http response
-                NSString* reason = [NSHTTPURLResponse localizedStringForStatusCode:code];
-                message = [NSString stringWithFormat:@"%ld:%@",code,reason];
-                image = [UIImage imageNamed: @"confused"];
-            }
-        } else {
-            // other networking failure
-            message = error.localizedDescription;
-            image = [UIImage imageNamed: @"confused"];
-        }
-        NSLog(@"%@: %@", shapesURL, message);
-        
-        // display the image on screen using the main queue
-        dispatch_async(dispatch_get_main_queue(), ^{
-            self.statusImageView.image = image;
-            self.statusTextView.text = message;
-        });
+    BOOL started = [self.shapesClient getShape:^(ShapesResult *result) {
+        [self.shapesView showResult:result];
     }];
-    [task resume];
+    if (started) {
+        [self.shapesView showLoadingPath:self.shapesClient.shapesURL.path fromButton:self.shapesView.shapeButton];
+    }
 }
 
 @end

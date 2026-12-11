@@ -1,5 +1,5 @@
 # Reference
-This provides a reference for all of the static methods defined on `ApproovService`. These are available if you import as follows:
+This provides a reference for the most used static methods defined on `ApproovService` in approov-service-nsurlsession 3.7.0. The [service layer REFERENCE](https://github.com/approov/approov-service-nsurlsession/blob/3.7.0/REFERENCE.md) lists all of them. These are available if you import as follows:
 
 ```ObjectiveC
 #import "ApproovNSURLSession.h"
@@ -21,15 +21,6 @@ Initializes the Approov SDK and thus enables the Approov features. The `config` 
 
 It is possible to pass an empty `config` string to indicate that no initialization is required. Only do this if you are also using a different Approov quickstart in your app (which will use the same underlying Approov SDK) and this will have been initialized first.
 
-## setProceedOnNetworkFail
-If `setProceedOnNetworkFail` is set to `YES` then this indicates that the networking should proceed anyway if it is not possible to obtain an Approov token due to a networking failure. If this is called then the backend API can receive calls without the expected Approov token header being added, or without header substitutions being made. This should only ever be used if there is some particular reason, perhaps due to local network conditions, that you believe that traffic to the Approov cloud service will be particularly problematic.
-
-```ObjectiveC
-+ (void)setProceedOnNetworkFailure:(BOOL)proceed;
-```
-
-Note that this should be used with *CAUTION* because it may allow a connection to be established before any dynamic pins have been received via Approov, thus potentially opening the channel to a MitM.
-
 ## setDevKey
 [Sets a development key](https://approov.io/docs/latest/approov-usage-documentation/#using-a-development-key) in order to force an app to be passed. This can be used if the app has to be resigned in a test environment and would thus fail attestation otherwise.
 
@@ -37,18 +28,18 @@ Note that this should be used with *CAUTION* because it may allow a connection t
 + (void)setDevKey:(NSString *)devKey;
 ```
 
-## setApproovTokenHeader
-Allows to set the name of the header (`approovTokenHeader`) that the Approov token is added on. By default the token is provided on `Approov-Token` with no prefix.
+## setTokenHeader
+Sets the name of the header that the Approov token is added on, and an optional `prefix` (such as "`Bearer `") placed before the token. By default the token is provided on `Approov-Token` with no prefix. This replaces `setApproovTokenHeader:` and `setApproovTokenPrefix:`, which still work and are deprecated.
 
 ```ObjectiveC
-+ (void)setApproovTokenHeader:(NSString *)header;
++ (void)setTokenHeader:(NSString *)header prefix:(NSString *)prefix;
 ```
 
-## setApproovTokenPrefix
-Sets an optional `prefix` String (such as "`Bearer `") placed before the Approov token iself. The `setApproovTokenPrefix` is not usually required so the default value is an empty string.
+## setMessageSigningMode
+Turns on [message signing](https://github.com/approov/approov-service-nsurlsession/blob/3.7.0/ADVANCED.md#message-signing) for requests that carry the Approov token. `ApproovMessageSigningModeInstall` adds the install signature, `ApproovMessageSigningModeAccount` the account signature, and `ApproovMessageSigningModeInstallAndAccount` both. It is off by default (`ApproovMessageSigningModeDisabled`). Call it after `initialize`.
 
 ```ObjectiveC
-+ (void)setApproovTokenPrefix:(NSString *)prefix;
++ (void)setMessageSigningMode:(ApproovMessageSigningMode)mode;
 ```
 
 ## setBindingHeader
@@ -100,13 +91,6 @@ Removes an exclusion URL regular expression (`urlRegex`) previously added using 
 
 ```ObjectiveC
 + (void)removeExclusionURLRegex:(NSString *)urlRegex;
-```
-
-## prefetch
-Performs a fetch to lower the effective latency of a subsequent token fetch or secure string fetch by starting the operation earlier so the subsequent fetch may be able to use cached data. This initiates the prefetch in a background thread.
-
-```ObjectiveC
-+ (void)prefetch;
 ```
 
 ## precheck

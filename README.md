@@ -11,15 +11,18 @@ Note that the minimum requirement is iOS 12. You cannot use Approov in apps that
 The included iOS sample targets iOS 15 or later and uses the scene-based lifecycle required for apps built with the iOS 27 SDK and run on iOS 27. The sample deployment target matches Xcode 27’s supported range.
 
 ## ADDING APPROOV SERVICE DEPENDENCY
-The Approov integration is available via [`CocoaPods`](https://cocoapods.org/). This allows inclusion into the project by simply specifying a dependency in the `Podfile` for the app:
+The Approov integration is available via [`CocoaPods`](https://cocoapods.org/). This allows inclusion into the project by simply specifying a dependency in the `Podfile` for the app. The CocoaPods trunk does not have version 3.7.0, so add both pods from GitHub:
 
 ```
 target 'YourApplication' do
     use_frameworks!
     platform :ios, '12.0'
-    pod 'approov-service-nsurlsession', '3.5.3'
+    pod 'approov-service-nsurlsession', :git => 'https://github.com/approov/approov-service-nsurlsession.git', :tag => '3.7.0'
+    pod 'approov-ios-sdk', :git => 'https://github.com/approov/approov-ios-sdk.git', :tag => '3.7.0'
 end
 ```
+
+The package is also available through Swift Package Manager. See the [approov-service-nsurlsession README](https://github.com/approov/approov-service-nsurlsession/blob/3.7.0/README.md).
 
 This package is actually an open source wrapper layer that allows you to easily use Approov with `NSURLSession`. This has a further dependency to the closed source [Approov SDK](https://github.com/approov/approov-ios-sdk).
 
@@ -31,9 +34,15 @@ Additionally, the `ApproovService` needs to be initialized before any network re
 ```ObjectiveC
 #import "ApproovNSURLSession.h"
 
+NSError *error = nil;
 [ApproovService initialize:@"<enter-your-config-string-here>" error:&error];
+if (error != nil) {
+    NSLog(@"Approov initialization failed: %@", error.localizedDescription);
+}
 NSURLSession *defaultSession = [ApproovNSURLSession sessionWithConfiguration:NSURLSessionConfiguration.defaultSessionConfiguration];
 ```
+
+Make any other `ApproovService` calls, such as `setMessageSigningMode:` or `addSubstitutionHeader:requiredPrefix:`, after `initialize`. Each `initialize` resets them to their defaults.
 
 For API domains that are configured to be protected with an Approov token, this adds the `Approov-Token` header and pins the connection. This may also substitute header values when using secrets protection.
 
@@ -51,7 +60,7 @@ To actually protect your APIs and/or secrets there are some further steps. Appro
 
 Note that it is possible to use both approaches side-by-side in the same app.
 
-See [REFERENCE](https://github.com/approov/quickstart-ios-objectivec-nsurlsession/blob/master/REFERENCE.md) for a complete list of all of the `ApproovService` methods.
+See [REFERENCE](https://github.com/approov/quickstart-ios-objectivec-nsurlsession/blob/master/REFERENCE.md) for the most used `ApproovService` methods, and the [service layer REFERENCE](https://github.com/approov/approov-service-nsurlsession/blob/3.7.0/REFERENCE.md) for all of them.
 
 ## DELEGATES
 Please note, that the `ApproovNSURLSession` implementation supports network delegates in much the same way the `NSURLSession` class does with one exception: we do not support a task specific delegate since we already implement a session delegate. Unfortunately, this means if you need to use a task specific delegate in order to provide specific authentication, like this:
