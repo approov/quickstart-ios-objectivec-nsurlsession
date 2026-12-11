@@ -56,6 +56,11 @@ NSString* apiSecretKey = @"yXClypapWNHIifHUWmBIyPFAm";
     //    NSLog(@"Approov initialization failed: %@", error.localizedDescription);
     //}
 
+    // *** STEP 5: UNCOMMENT THE LINE BELOW AND ADD YOUR DEV KEY ***
+#if DEBUG
+    //[ApproovService setDevKey:@"<enter-your-dev-key-here>"];
+#endif
+
     // *** STEP 6: COMMENT OUT THE LINE BELOW ***
     defaultSession = [NSURLSession sessionWithConfiguration:NSURLSessionConfiguration.defaultSessionConfiguration];
 
