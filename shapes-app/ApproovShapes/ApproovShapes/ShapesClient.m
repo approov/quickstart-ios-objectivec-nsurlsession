@@ -277,8 +277,8 @@ static NSString *CapitalizeFirst(NSString *text) {
     }
     return [self notSentWithStage:ShapesStageRejected tone:ShapesToneError title:@"Approov isn't set up correctly"
                              body:message
-                             hint:@"Check the Approov setup steps in this quickstart's README: the config string, and "
-                                  @"that the SDK starts before the first request."];
+                             hint:@"Check step 4 of the tutorial: the config string, and that Approov is initialized "
+                                  @"before the first request."];
 }
 
 + (ShapesResult *)pinningWithMessage:(NSString *)message {
