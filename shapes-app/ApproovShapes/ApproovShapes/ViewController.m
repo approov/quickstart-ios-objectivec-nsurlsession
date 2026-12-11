@@ -19,7 +19,7 @@
 #import "ShapesClient.h"
 #import "ShapesView.h"
 
-// *** UNCOMMENT THE LINE BELOW TO USE APPROOV
+// *** STEP 4: UNCOMMENT THE LINE BELOW TO ADD APPROOV ***
 //#import "ApproovNSURLSession.h"
 
 @interface ViewController ()
@@ -40,39 +40,33 @@ NSString* quickstartID = @"quickstart-ios-objectivec-nsurlsession";
 // session to be used for requests
 NSURLSession* defaultSession;
 
-// *** COMMENT THE LINE BELOW FOR APPROOV API PROTECTION
+// STEP 7: change v1 to v3. STEP 8: change v3 to v5. STEP 9: change back to v1.
 NSString* shapesEndpoint = @"https://shapes.approov.io/v1/shapes";
 
-// *** UNCOMMENT THE LINE BELOW FOR APPROOV API PROTECTION
-//NSString* shapesEndpoint = @"https://shapes.approov.io/v3/shapes";
-
-// *** UNCOMMENT THE LINE BELOW FOR APPROOV INSTALLATION MESSAGE SIGNING
-//NSString* shapesEndpoint = @"https://shapes.approov.io/v5/shapes";
-
-// *** COMMENT THE LINE BELOW IF USING APPROOV SECRETS PROTECTION
+// STEP 9: replace the API key with shapes_api_key_placeholder
 NSString* apiSecretKey = @"yXClypapWNHIifHUWmBIyPFAm";
-
-// *** UNCOMMENT THE LINE BELOW IF USING APPROOV SECRETS PROTECTION
-//NSString* apiSecretKey = @"shapes_api_key_placeholder";
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    // *** COMMENT THE LINE BELOW TO USE APPROOV
-    defaultSession = [NSURLSession sessionWithConfiguration:NSURLSessionConfiguration.defaultSessionConfiguration];
-    
-    // *** UNCOMMENT THE LINES BELOW TO USE APPROOV
-    /*NSError* error;
-    [ApproovService initialize:@"<enter-your-config-string-here>" error:&error];
-    if (error != nil) {
-        NSLog(@"Approov initialization failed: %@", error.localizedDescription);
-    }
-    defaultSession = [ApproovNSURLSession sessionWithConfiguration:NSURLSessionConfiguration.defaultSessionConfiguration];*/
 
-    // *** UNCOMMENT THE LINE BELOW TO USE APPROOV INSTALLATION MESSAGE SIGNING
+    // *** STEP 4: UNCOMMENT THE LINES BELOW AND ADD YOUR CONFIG STRING ***
+    //NSError* error = nil;
+    //[ApproovService initialize:@"<enter-your-config-string-here>" error:&error];
+    //if (error != nil) {
+    //    NSLog(@"Approov initialization failed: %@", error.localizedDescription);
+    //}
+
+    // *** STEP 6: COMMENT OUT THE LINE BELOW ***
+    defaultSession = [NSURLSession sessionWithConfiguration:NSURLSessionConfiguration.defaultSessionConfiguration];
+
+    // *** STEP 6: UNCOMMENT THE LINE BELOW TO SEND REQUESTS THROUGH APPROOV ***
+    //defaultSession = [ApproovNSURLSession sessionWithConfiguration:NSURLSessionConfiguration.defaultSessionConfiguration];
+
+    // *** STEP 8: UNCOMMENT THE LINE BELOW TO SIGN EACH REQUEST ***
     //[ApproovService setMessageSigningMode:ApproovMessageSigningModeInstall];
-    
-    // *** UNCOMMENT THE LINE BELOW TO USE APPROOV SECRETS PROTECTION
-    //[ApproovService addSubstitutionHeader:apiKeyHeader requiredPrefix:@""];
+
+    // *** STEP 9: UNCOMMENT THE LINE BELOW TO PROTECT THE API KEY ***
+    //[ApproovService addSubstitutionHeader:apiKeyHeader requiredPrefix:nil];
 
     // Set up the screen (see ShapesView.m)
     [self.shapesView configureWithSubtitle:@"Objective-C · NSURLSession" shapesPath:self.shapesClient.shapesURL.path];
